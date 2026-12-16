@@ -1,0 +1,4 @@
+FROM nginx:alpine
+COPY . /app/build/
+ENTRYPOINT []
+CMD ["cp", "-r", "/app/build/.", "/static/"]

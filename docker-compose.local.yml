@@ -1,0 +1,16 @@
+services:
+  frontend:
+    build:
+      context: ./frontend/build
+      dockerfile: ../Dockerfile.local
+  backend:
+    depends_on: !reset {}
+    environment:
+      DB_HOST: ""
+      SQLITE_PATH: /data/db.sqlite3
+    volumes:
+      - sqlite_data:/data
+  db:
+    profiles: [postgres]
+volumes:
+  sqlite_data:
